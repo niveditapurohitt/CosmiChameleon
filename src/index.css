@@ -1,0 +1,626 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg-deep: #050505;
+  --neon-blue: #00d4ff;
+  --neon-green: #00ff88;
+  --neon-purple: #9d00ff;
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --text-secondary: rgba(255, 255, 255, 0.72);
+  --shadow-soft: 0 0 20px rgba(0, 212, 255, 0.15);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(0, 212, 255, 0.08), transparent 34%),
+    radial-gradient(circle at 20% 20%, rgba(157, 0, 255, 0.08), transparent 28%),
+    linear-gradient(180deg, #0a0f16 0%, #050505 48%, #030303 100%);
+  color: white;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+img,
+video,
+canvas {
+  display: block;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app,
+.cascade-main {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-green));
+  box-shadow: 0 0 18px rgba(0, 212, 255, 0.45);
+}
+
+.cursor-glow {
+  position: fixed;
+  z-index: 9999;
+  width: 300px;
+  height: 240px;
+  pointer-events: none;
+  border-radius: 46% 54% 57% 43% / 48% 44% 56% 52%;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 35% 32%, rgba(86, 220, 255, 0.22) 0%, rgba(0, 170, 210, 0.16) 26%, transparent 62%),
+    radial-gradient(circle at 66% 62%, rgba(0, 110, 165, 0.16) 0%, rgba(0, 78, 120, 0.1) 28%, transparent 68%),
+    linear-gradient(135deg, rgba(0, 150, 220, 0.12), rgba(0, 85, 130, 0.06));
+  mix-blend-mode: normal;
+  filter: blur(18px) saturate(1.15) contrast(1.03);
+  opacity: 0.42;
+  box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.02);
+  transform:
+    translate(-50%, -50%)
+    translate(var(--cursor-shift-x, 0px), var(--cursor-shift-y, 0px))
+    rotate(var(--cursor-angle, 0rad))
+    scaleX(var(--cursor-scale-x, 1))
+    scaleY(var(--cursor-scale-y, 1));
+  will-change: transform, left, top, opacity, filter, border-radius;
+  animation: cursorLiquidMorph 8s ease-in-out infinite;
+}
+
+.cursor-glow::before,
+.cursor-glow::after {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.cursor-glow::before {
+  background:
+    radial-gradient(circle at 38% 34%, rgba(120, 240, 255, 0.18), transparent 30%),
+    radial-gradient(circle at 58% 56%, rgba(0, 225, 220, 0.12), transparent 54%),
+    radial-gradient(circle at 45% 72%, rgba(0, 120, 255, 0.06), transparent 44%);
+  filter: blur(10px);
+  opacity: calc(0.3 + var(--cursor-velocity, 0) * 0.07);
+  animation: cursorLiquidMorph 10s ease-in-out infinite reverse;
+}
+
+.cursor-glow::after {
+  inset: 24%;
+  background:
+    radial-gradient(circle, rgba(0, 190, 240, 0.14) 0%, rgba(0, 115, 185, 0.08) 28%, transparent 68%),
+    radial-gradient(circle at 62% 40%, rgba(0, 255, 220, 0.04), transparent 38%);
+  filter: blur(14px);
+  opacity: calc(0.18 + var(--cursor-velocity, 0) * 0.05);
+  animation: cursorLiquidMorph 12s ease-in-out infinite;
+}
+
+@keyframes cursorLiquidMorph {
+  0%,
+  100% {
+    border-radius: 46% 54% 57% 43% / 48% 44% 56% 52%;
+  }
+
+  33% {
+    border-radius: 54% 46% 46% 54% / 40% 60% 44% 56%;
+  }
+
+  66% {
+    border-radius: 42% 58% 52% 48% / 60% 38% 62% 40%;
+  }
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 212, 255, 0.55) rgba(255, 255, 255, 0.06);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(0, 212, 255, 0.75), rgba(0, 255, 136, 0.65));
+  border-radius: 999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(0, 212, 255, 0.95), rgba(0, 255, 136, 0.8));
+}
+
+section {
+  position: relative;
+}
+
+.content-box {
+  width: min(1200px, 90vw);
+  margin: 0 auto;
+}
+
+.content-box.centered,
+.centered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.wider {
+  width: min(1320px, 94vw);
+}
+
+.hero-section,
+.stats-section,
+.services-section,
+.contact-section {
+  position: relative;
+  width: 100%;
+}
+
+.hero-section {
+  min-height: 100vh;
+}
+
+.hero-scroll-section {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.hero-scroll-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.hero-scroll-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(0, 212, 255, 0.12), transparent 36%),
+    radial-gradient(circle at 50% 70%, rgba(157, 0, 255, 0.08), transparent 42%),
+    linear-gradient(180deg, rgba(5, 10, 15, 0.08), rgba(5, 5, 5, 0.72));
+  pointer-events: none;
+}
+
+.hero-scroll-video-shell {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero-scroll-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.08) contrast(1.02);
+}
+
+.hero-scroll-video-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(3, 5, 8, 0.1), rgba(3, 5, 8, 0.52)),
+    radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.08), transparent 28%);
+}
+
+.hero-scroll-copy {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 6rem 4vw 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-card {
+  position: relative;
+  width: min(720px, 100%);
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  border-radius: 32px;
+  background: rgba(5, 10, 15, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.hero-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(0, 212, 255, 0.16), transparent 42%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 40%);
+  pointer-events: none;
+}
+
+.hero-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-card h1 {
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+}
+
+.hero-title-part-muted {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.hero-subtitle {
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+}
+
+.horizontal-scroll-stage {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: #020304;
+  background-image:
+    linear-gradient(180deg, rgba(5, 10, 15, 0.42), rgba(3, 3, 3, 0.88)),
+    url('/horizontal-scroll-bg.jpg');
+  background-position: center center, center center;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+}
+
+.horizontal-scroll-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(0, 212, 255, 0.1) 0%, transparent 34%),
+    radial-gradient(circle at 50% 58%, rgba(0, 255, 136, 0.04) 0%, transparent 46%),
+    linear-gradient(135deg, rgba(0, 212, 255, 0.04), rgba(157, 0, 255, 0.03));
+}
+
+.horizontal-scroll-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(1, 3, 6, 0.14), rgba(1, 1, 1, 0.28));
+}
+
+.horizontal-track {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  height: 100vh;
+  will-change: transform;
+}
+
+.horizontal-track > section,
+.horizontal-track .horizontal-panel {
+  flex: 0 0 100vw;
+  width: 100vw !important;
+  min-height: 100vh !important;
+  height: 100vh !important;
+  padding: 0.5rem 4vw 0.5rem !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+}
+
+.dna-scene-shell {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  isolation: isolate;
+  transform-origin: center center;
+  perspective: 1800px;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  opacity: 0;
+  transform: translate3d(26px, 20px, 0) scale(0.96);
+}
+
+.dna-scene-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.24), transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(157, 0, 255, 0.16), transparent 62%);
+  mix-blend-mode: screen;
+  opacity: 0.92;
+}
+
+.dna-canvas {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 2;
+  pointer-events: none;
+  transform: translateZ(0);
+}
+
+.dna-content-shell {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  transform: translateZ(0);
+}
+
+.dna-content-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(52vw, 720px);
+  height: min(52vw, 720px);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.12) 0%, rgba(0, 212, 255, 0.06) 22%, transparent 54%),
+    radial-gradient(circle at 54% 42%, rgba(157, 0, 255, 0.08) 0%, transparent 68%);
+  filter: blur(24px) saturate(1.02);
+  opacity: 0.32;
+  mix-blend-mode: screen;
+}
+
+.dna-content-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(230px, 20vw, 320px);
+  min-height: clamp(280px, 26vw, 380px);
+  padding: clamp(1.05rem, 1.45vw, 1.35rem);
+  border-radius: 28px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  backface-visibility: visible;
+  background:
+    linear-gradient(180deg, rgba(8, 12, 17, 0.99), rgba(4, 6, 9, 1)),
+    radial-gradient(circle at 28% 18%, rgba(0, 212, 255, 0.08), transparent 36%),
+    radial-gradient(circle at 74% 78%, rgba(157, 0, 255, 0.06), transparent 38%);
+  border: 1px solid rgba(120, 230, 255, 0.26);
+  box-shadow:
+    0 22px 56px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  transition: border-color 180ms linear, box-shadow 180ms linear;
+  will-change: transform, opacity;
+  contain: layout paint style;
+}
+
+.dna-content-card--accent {
+  border-color: rgba(0, 212, 255, 0.24);
+}
+
+.dna-content-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 30%),
+    radial-gradient(circle at 50% 0%, rgba(0, 212, 255, 0.12), transparent 45%);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.dna-content-card::after {
+  content: '';
+  position: absolute;
+  inset: auto 14px 14px 14px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(0, 212, 255, 0.45), rgba(157, 0, 255, 0.12), transparent);
+  pointer-events: none;
+}
+
+.dna-content-card__shine {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 28% 12%, rgba(255, 255, 255, 0.05), transparent 30%),
+    radial-gradient(circle at 72% 28%, rgba(0, 255, 220, 0.05), transparent 24%);
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.dna-content-card__header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.85rem;
+}
+
+.dna-content-card__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(191, 247, 255, 0.96);
+  background:
+    linear-gradient(135deg, rgba(0, 212, 255, 0.14), rgba(0, 255, 136, 0.05)),
+    rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(0, 212, 255, 0.16);
+  box-shadow: 0 0 26px rgba(0, 212, 255, 0.08);
+  flex: 0 0 auto;
+}
+
+.dna-content-card__eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.dna-content-card__title {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.18rem, 1.6vw, 1.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+}
+
+.dna-content-card__tagline {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 0.85rem;
+  font-size: clamp(0.92rem, 1.05vw, 1.08rem);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+.dna-content-card__body {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: clamp(0.82rem, 0.95vw, 0.92rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.28);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dna-content-card__footer {
+  position: absolute;
+  left: 1.15rem;
+  right: 1.15rem;
+  bottom: 1.15rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(180, 244, 255, 0.92);
+}
+
+.dna-content-card__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(0, 212, 255, 0.55), rgba(157, 0, 255, 0.16), transparent);
+}
+
+.glass-gradient {
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 35%),
+    linear-gradient(180deg, rgba(10, 10, 10, 0.45), rgba(5, 5, 5, 0.95));
+}
+
+.section-copyright {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+@media (max-width: 1024px) {
+  .hero-scroll-copy {
+    padding-inline: 1.25rem;
+  }
+
+  .hero-card {
+    width: min(680px, 100%);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-scroll-copy {
+    align-items: flex-end;
+    padding-bottom: 2rem;
+  }
+
+  .hero-card {
+    border-radius: 24px;
+  }
+
+  .horizontal-track {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .horizontal-track > section,
+  .horizontal-track .horizontal-panel {
+    width: 100% !important;
+    min-height: auto !important;
+    height: auto !important;
+  }
+
+  .dna-content-shell {
+    opacity: 0.9;
+  }
+
+  .dna-content-card {
+    width: min(260px, 78vw);
+    min-height: 300px;
+  }
+}
